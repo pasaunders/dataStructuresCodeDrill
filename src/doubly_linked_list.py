@@ -39,13 +39,35 @@ class DoublyLinkedList(object):
 
     def pop(self) -> Node | None:
         """remove and return current head node"""
-        pass
+        if not self.head:
+            raise IndexError("Linked List is empty")
+        oldHead = self.head
+        if self.length > 1:
+            self.head = self.head.next
+            self.head.prev = None
+        else:
+            self.head = None
+            self.tail = None
+        self.length -= 1
+        return oldHead
 
     def shift(self) -> Node | None:
         """remove and return the tail node"""
-        pass
+        if not self.tail:
+            raise IndexError("Linked List is Empty")
+        oldTail = self.tail
+        if self.length > 1:
+            self.tail = self.tail.prev
+            self.tail.next = None
+        else:
+            self.tail = None
+            self.head = None
+        self.length -= 1
+        return oldTail
 
     def remove(self, val) -> None:
-        pass
+        if not self.length:
+            raise IndexError("Linked List is Empty")
+        pass 
 
         
