@@ -69,7 +69,6 @@ class DoublyLinkedList(object):
         """Remove the first node with input contents if it exists."""
         if not self.length:
             raise IndexError("Linked List is Empty")
-        #head has contents
         if self.head.val == val:
             if self.length == 1:
                 self.head = None
@@ -92,8 +91,5 @@ class DoublyLinkedList(object):
             raise NameError("{0} is not in the dll".format(val))
         self.length -= 1
         return
-
-        # search for contents
-        # tail has contents 
 
         
